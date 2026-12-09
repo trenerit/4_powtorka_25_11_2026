@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { UsersService } from './users-service';
 
 @Component({
   selector: 'app-users',
@@ -9,10 +10,18 @@ import { RouterLink } from '@angular/router';
 })
 export class Users {
 
-  protected tabUsers = [
-    {id: 1, login: 'anowak', age: 30, boss: false},
-    {id: 2, login: 'pkania', age: 50, boss: true},
-    {id: 3, login: 'akowalski', age: 40, boss: false}
-  ];
+  // constructor(protected usersService: UsersService) {
+  //   this.usersService.testService();
+  //   console.log(this.usersService.name);
+  // }
 
-}
+  protected usersService = inject(UsersService);
+
+  protected tabUsers = this.usersService.tabUsers;
+
+  ngOnInit() {
+    this.usersService.testService();
+    console.log(this.usersService.name);
+  }
+
+}  
