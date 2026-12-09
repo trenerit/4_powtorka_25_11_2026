@@ -1,2 +1,10 @@
 <p>users works!</p>
 <button [routerLink]="['/start']">Wstecz</button>
+
+<ul>
+
+    @for(user of tabUsers; track $index) {
+        <li>{{user.login}}</li>
+    }
+
+</ul>
